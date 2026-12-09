@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAI-01 | Cognitive Mirror</title>
+
+<style>
+:root {
+  --bg:#07111f;
+  --panel:#101f31;
+  --cyan:#36d6e7;
+  --text:#eef5ff;
+  --muted:#a9bbd0;
+  --border:#29445d;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+}
+header {
+  padding:20px 7%;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo {font-size:22px;font-weight:bold;letter-spacing:2px}
+.logo span {color:var(--cyan)}
+a {color:var(--cyan);text-decoration:none}
+button {
+  cursor:pointer;
+  border:0;
+  border-radius:5px;
+  padding:12px 17px;
+  font-weight:bold;
+}
+.primary {background:var(--cyan);color:#07111f}
+.secondary {
+  background:transparent;
+  border:1px solid var(--cyan);
+  color:var(--cyan);
+}
+main {max-width:1050px;margin:auto;padding:45px 6%}
+.tag {
+  color:var(--cyan);
+  letter-spacing:3px;
+  font-size:12px;
+}
+h1 {font-size:clamp(34px,6vw,52px);margin:8px 0}
+.subtitle {color:var(--muted);max-width:700px}
+.notice {
+  margin:25px 0;
+  padding:15px;
+  border-left:3px solid var(--cyan);
+  background:#0d1b2b;
+  color:var(--muted);
+  font-size:14px;
+}
+.card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:24px;
+  margin:20px 0;
+}
+.card h2 {font-size:21px;margin-top:0}
+.grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+label {
+  display:block;
+  font-weight:bold;
+  margin-bottom:7px;
+}
+small {color:var(--muted)}
+textarea, input {
+  width:100%;
+  background:#071522;
+  border:1px solid var(--border);
+  color:var(--text);
+  border-radius:6px;
+  padding:13px;
+  font:inherit;
+}
+textarea {min-height:105px;resize:vertical}
+textarea:focus,input:focus {
+  outline:2px solid var(--cyan);
+}
+.field {margin-bottom:18px}
+.actions {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:15px;
+}
+.entry {
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:15px;
+  margin:12px 0;
+  background:#0b1929;
+}
+.entry p {color:var(--muted);white-space:pre-wrap}
+.entry button {margin:4px 5px 0 0}
+.status {color:var(--cyan);min-height:25px}
+footer {
+  border-top:1px solid var(--border);
+  padding:25px 7%;
+  color:var(--muted);
+  font-size:13px;
+}
+body.low-stimulation {
+  --bg:#101010;
+  --panel:#191919;
+  --cyan:#b8c8c8;
+  --text:#eeeeee;
+  --muted:#cccccc;
+  --border:#444444;
+}
+body.low-stimulation .notice {background:#191919}
+@media(max-width:650px) {
+  .grid {grid-template-columns:1fr}
+  main {padding:30px 5%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">HT<span>3001</span> / HAI-01</div>
+  <div class="actions">
+    <a href="index.html">← WakeUp Ecosystem</a>
+    <button class="secondary" onclick="toggleDisplay()">
+      Baja estimulación
+    </button>
+  </div>
+</header>
+
+<main>
+
+<div class="tag">HUMAN AWAKENING INTERFACE</div>
+<h1>Espejo Cognitivo</h1>
+
+<p class="subtitle">
+Un espacio de reflexión para observar una experiencia,
+distinguir sus componentes y construir hipótesis sin
+confundir hechos con interpretaciones.
+</p>
+
+<div class="notice">
+<strong>Principio HAI-01:</strong>
+Tú eres quien interpreta y decide. El sistema organiza
+tus respuestas, pero no diagnostica, no determina lo que
+piensas y no sustituye tu criterio.
+</div>
+
+<section class="card">
+<h2>01 — Experiencia</h2>
+
+<div class="field">
+<label for="experience">¿Qué ocurrió?</label>
+<textarea id="experience"
+placeholder="Describe la situación que deseas explorar..."></textarea>
+</div>
+
+<div class="field">
+<label for="observation">Observación — ¿Qué puedes verificar?</label>
+<textarea id="observation"
+placeholder="Describe hechos observables, sin añadir conclusiones..."></textarea>
+</div>
+
+<div class="field">
+<label for="perception">Percepción — ¿Cómo experimentaste la situación?</label>
+<textarea id="perception"
+placeholder="Describe cómo percibiste lo ocurrido..."></textarea>
+</div>
+
+<div class="field">
+<label for="interpretation">Interpretación — ¿Qué significado le diste?</label>
+<textarea id="interpretation"
+placeholder="Escribe la explicación que construiste..."></textarea>
+</div>
+
+<div class="field">
+<label for="intuition">Intuición — ¿Qué impresión surgió?</label>
+<textarea id="intuition"
+placeholder="Registra tu impresión intuitiva, sin asumir que es un hecho..."></textarea>
+</div>
+</section>
+
+<section class="card">
+<h2>02 — Ciclo Metacognitivo</h2>
+
+<div class="field">
+<label for="hypothesis">Hipótesis — ¿Qué explicación deseas explorar?</label>
+<textarea id="hypothesis"
+placeholder="Una posible explicación podría ser..."></textarea>
+</div>
+
+<div class="grid">
+<div class="field">
+<label for="evidence">Evidencias a favor</label>
+<textarea id="evidence"
+placeholder="¿Qué hechos respaldan esta hipótesis?"></textarea>
+</div>
+
+<div class="field">
+<label for="counter">Evidencias en contra</label>
+<textarea id="counter"
+placeholder="¿Qué hechos podrían contradecirla?"></textarea>
+</div>
+</div>
+
+<div class="field">
+<label for="alternative">Otras explicaciones posibles</label>
+<textarea id="alternative"
+placeholder="¿Qué otra interpretación podría explicar la situación?"></textarea>
+</div>
+
+<div class="field">
+<label for="learning">Aprendizaje — ¿Qué observas ahora?</label>
+<textarea id="learning"
+placeholder="¿Qué cambió en tu comprensión después de reflexionar?"></textarea>
+</div>
+
+<div class="field">
+<label for="nextstep">Próximo paso — ¿Qué decides hacer?</label>
+<textarea id="nextstep"
+placeholder="Escribe una acción que tú decides realizar..."></textarea>
+</div>
+
+<div class="actions">
+<button class="primary" onclick="saveEntry()">Guardar reflexión</button>
+<button class="secondary" onclick="clearForm()">Limpiar formulario</button>
+</div>
+
+<p class="status" id="status" aria-live="polite"></p>
+</section>
+
+<section class="card">
+<h2>03 — Historial personal</h2>
+<p class="subtitle">
+Las reflexiones guardadas en este navegador aparecen aquí.
+No se sincronizan automáticamente con otros dispositivos.
+</p>
+
+<div class="actions">
+<button class="secondary" onclick="exportData()">Exportar historial</button>
+</div>
+
+<div id="history"></div>
+</section>
+
+</main>
+
+<footer>
+<strong>HT3001 · WakeUp · HAI-01</strong>
+<p>Prototipo experimental v0.1 — Cognitive Mirror.</p>
+<p>Privacidad: almacenamiento local del navegador.</p>
+</footer>
+
+<script>
+const fields = [
+  "experience",
+  "observation",
+  "perception",
+  "interpretation",
+  "intuition",
+  "hypothesis",
+  "evidence",
+  "counter",
+  "alternative",
+  "learning",
+  "nextstep"
+];
+
+const STORAGE_KEY = "hai01_cognitive_mirror_v01";
+
+function getEntries() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function saveEntry() {
+  const data = {};
+
+  fields.forEach(id => {
+    data[id] = document.getElementById(id).value.trim();
+  });
+
+  if (!data.experience) {
+    document.getElementById("status").textContent =
+      "Describe primero la experiencia.";
+    return;
+  }
+
+  const entries = getEntries();
+
+  entries.unshift({
+    id: Date.now(),
+    date: new Date().toISOString(),
+    data
+  });
+
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+    document.getElementById("status").textContent =
+      "Reflexión guardada en este navegador.";
+    clearForm(false);
+    renderHistory();
+  } catch {
+    document.getElementById("status").textContent =
+      "No se pudo guardar. Comprueba el almacenamiento del navegador.";
+  }
+}
+
+function clearForm(showMessage = true) {
+  fields.forEach(id => {
+    document.getElementById(id).value = "";
+  });
+
+  if (showMessage) {
+    document.getElementById("status").textContent =
+      "Formulario limpio.";
+  }
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
+
+function renderHistory() {
+  const container = document.getElementById("history");
+  const entries = getEntries();
+
+  if (!entries.length) {
+    container.innerHTML =
+      "<p class='subtitle'>Todavía no tienes reflexiones guardadas.</p>";
+    return;
+  }
+
+  container.innerHTML = entries.map(entry => {
+    const date = new Date(entry.date).toLocaleString();
+
+    return `
+      <article class="entry">
+        <strong>${escapeHTML(date)}</strong>
+        <p>${escapeHTML(entry.data.experience)}</p>
+        <button class="secondary"
+          onclick="loadEntry(${entry.id})">Abrir</button>
+        <button class="secondary"
+          onclick="deleteEntry(${entry.id})">Eliminar</button>
+      </article>
+    `;
+  }).join("");
+}
+
+function loadEntry(id) {
+  const entry = getEntries().find(item => item.id === id);
+  if (!entry) return;
+
+  fields.forEach(field => {
+    document.getElementById(field).value =
+      entry.data[field] || "";
+  });
+
+  document.getElementById("status").textContent =
+    "Reflexión recuperada. Puedes revisarla o modificarla.";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function deleteEntry(id) {
+  if (!confirm("¿Eliminar esta reflexión de este navegador?")) return;
+
+  const entries = getEntries().filter(item => item.id !== id);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+  renderHistory();
+}
+
+function exportData() {
+  const entries = getEntries();
+
+  if (!entries.length) {
+    alert("No hay reflexiones para exportar.");
+    return;
+  }
+
+  const file = new Blob(
+    [JSON.stringify(entries, null, 2)],
+    {type:"application/json"}
+  );
+
+  const url = URL.createObjectURL(file);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "HAI01-reflexiones.json";
+  link.click();
+
+  URL.revokeObjectURL(url);
+}
+
+function toggleDisplay() {
+  document.body.classList.toggle("low-stimulation");
+}
+
+renderHistory();
+</script>
+
+</body>
+</html>
