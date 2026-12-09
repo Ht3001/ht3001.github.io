@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HT3001 is building WakeUp, a human-centered technology ecosystem.">
+  <title>HT3001 | WakeUp Ecosystem</title>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #07111f;
+      color: #eef5ff;
+      line-height: 1.6;
+    }
+
+    header {
+      padding: 28px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #1c3048;
+    }
+
+    .logo { font-size: 25px; font-weight: bold; letter-spacing: 3px; }
+    .logo span { color: #36d6e7; }
+
+    nav a {
+      color: #b9c9dc;
+      text-decoration: none;
+      margin-left: 22px;
+      font-size: 14px;
+    }
+
+    nav a:hover { color: #36d6e7; }
+
+    .hero {
+      min-height: 570px;
+      padding: 110px 8%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: radial-gradient(ellipse at 80% 20%, #123b55 0%, #07111f 55%);
+    }
+
+    .tag {
+      color: #36d6e7;
+      letter-spacing: 4px;
+      font-size: 12px;
+      margin-bottom: 22px;
+    }
+
+    h1 { font-size: clamp(42px, 7vw, 76px); line-height: 1.08; max-width: 850px; }
+    h1 span { color: #36d6e7; }
+
+    .hero p {
+      max-width: 650px;
+      color: #b9c9dc;
+      font-size: 18px;
+      margin: 25px 0 32px;
+    }
+
+    .button {
+      display: inline-block;
+      background: #36d6e7;
+      color: #07111f;
+      padding: 13px 23px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+      margin: 5px 10px 5px 0;
+    }
+
+    .button.secondary {
+      background: transparent;
+      border: 1px solid #36d6e7;
+      color: #36d6e7;
+    }
+
+    section { padding: 75px 8%; }
+    .section-title { font-size: 32px; margin-bottom: 15px; }
+    .intro { color: #b9c9dc; max-width: 720px; margin-bottom: 35px; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #101f31;
+      border: 1px solid #203950;
+      border-radius: 10px;
+      padding: 28px;
+    }
+
+    .card h3 { color: #36d6e7; margin-bottom: 12px; font-size: 21px; }
+    .card p { color: #b9c9dc; font-size: 15px; }
+
+    .status {
+      background: #0d1b2b;
+      border-left: 3px solid #36d6e7;
+      padding: 20px;
+      color: #b9c9dc;
+      margin-top: 30px;
+      max-width: 850px;
+    }
+
+    footer {
+      padding: 30px 8%;
+      border-top: 1px solid #1c3048;
+      color: #8095ad;
+      font-size: 13px;
+    }
+
+    @media(max-width: 650px) {
+      header { flex-direction: column; gap: 15px; }
+      nav a { margin: 0 8px; }
+      .hero { padding-top: 75px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">HT<span>3001</span></div>
+  <nav>
+    <a href="#ecosystem">Ecosystem</a>
+    <a href="#about">About</a>
+    <a href="https://github.com/Ht3001/hai-01-cognitive-engine">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="tag">HUMAN-CENTERED TECHNOLOGY</div>
+    <h1>Technology that evolves with <span>human potential.</span></h1>
+    <p>
+      HT3001 is developing WakeUp, an ecosystem exploring the integration
+      of human intelligence, artificial intelligence, cognitive autonomy
+      and adaptive technology.
+    </p>
+    <div>
+      <a class="button" href="#ecosystem">Explore the ecosystem</a>
+      <a class="button secondary" href="https://github.com/Ht3001/hai-01-cognitive-engine">Explore HAI-01</a>
+    </div>
+  </section>
+
+  <section id="ecosystem">
+    <h2 class="section-title">The WakeUp Ecosystem</h2>
+    <p class="intro">
+      A developing technology ecosystem organized around human-AI
+      interaction, cognitive exploration and practical innovation.
+    </p>
+
+    <div class="cards">
+      <article class="card">
+        <h3>HT3001</h3>
+        <p>
+          The parent technology identity behind the development
+          of the WakeUp ecosy
