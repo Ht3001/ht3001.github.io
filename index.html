@@ -1,164 +1,419 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="HT3001 is building WakeUp, a human-centered technology ecosystem.">
-  <title>HT3001 | WakeUp Ecosystem</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="HT3001 — WakeUp Ecosystem. Human-AI Integration, cognitive autonomy and adaptive technology.">
+<title>HT3001 | WakeUp Ecosystem</title>
 
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: Arial, sans-serif;
-      background: #07111f;
-      color: #eef5ff;
-      line-height: 1.6;
-    }
-
-    header {
-      padding: 28px 8%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #1c3048;
-    }
-
-    .logo { font-size: 25px; font-weight: bold; letter-spacing: 3px; }
-    .logo span { color: #36d6e7; }
-
-    nav a {
-      color: #b9c9dc;
-      text-decoration: none;
-      margin-left: 22px;
-      font-size: 14px;
-    }
-
-    nav a:hover { color: #36d6e7; }
-
-    .hero {
-      min-height: 570px;
-      padding: 110px 8%;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      background: radial-gradient(ellipse at 80% 20%, #123b55 0%, #07111f 55%);
-    }
-
-    .tag {
-      color: #36d6e7;
-      letter-spacing: 4px;
-      font-size: 12px;
-      margin-bottom: 22px;
-    }
-
-    h1 { font-size: clamp(42px, 7vw, 76px); line-height: 1.08; max-width: 850px; }
-    h1 span { color: #36d6e7; }
-
-    .hero p {
-      max-width: 650px;
-      color: #b9c9dc;
-      font-size: 18px;
-      margin: 25px 0 32px;
-    }
-
-    .button {
-      display: inline-block;
-      background: #36d6e7;
-      color: #07111f;
-      padding: 13px 23px;
-      border-radius: 5px;
-      text-decoration: none;
-      font-weight: bold;
-      margin: 5px 10px 5px 0;
-    }
-
-    .button.secondary {
-      background: transparent;
-      border: 1px solid #36d6e7;
-      color: #36d6e7;
-    }
-
-    section { padding: 75px 8%; }
-    .section-title { font-size: 32px; margin-bottom: 15px; }
-    .intro { color: #b9c9dc; max-width: 720px; margin-bottom: 35px; }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 20px;
-    }
-
-    .card {
-      background: #101f31;
-      border: 1px solid #203950;
-      border-radius: 10px;
-      padding: 28px;
-    }
-
-    .card h3 { color: #36d6e7; margin-bottom: 12px; font-size: 21px; }
-    .card p { color: #b9c9dc; font-size: 15px; }
-
-    .status {
-      background: #0d1b2b;
-      border-left: 3px solid #36d6e7;
-      padding: 20px;
-      color: #b9c9dc;
-      margin-top: 30px;
-      max-width: 850px;
-    }
-
-    footer {
-      padding: 30px 8%;
-      border-top: 1px solid #1c3048;
-      color: #8095ad;
-      font-size: 13px;
-    }
-
-    @media(max-width: 650px) {
-      header { flex-direction: column; gap: 15px; }
-      nav a { margin: 0 8px; }
-      .hero { padding-top: 75px; }
-    }
-  </style>
+<style>
+:root {
+  --bg:#07111f;
+  --panel:#101f31;
+  --cyan:#36d6e7;
+  --text:#eef5ff;
+  --muted:#a9bbd0;
+  --border:#203950;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
+body {
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.65;
+}
+a {color:var(--cyan);text-decoration:none}
+header {
+  padding:22px 8%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:18px;
+  border-bottom:1px solid var(--border);
+  background:#07111fee;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.logo {font-size:25px;font-weight:bold;letter-spacing:3px}
+.logo span {color:var(--cyan)}
+nav {display:flex;gap:20px;flex-wrap:wrap;align-items:center}
+nav a {color:var(--muted);font-size:14px}
+nav a:hover {color:var(--cyan)}
+.lang {
+  border:1px solid var(--cyan);
+  background:transparent;
+  color:var(--cyan);
+  border-radius:5px;
+  padding:8px 13px;
+  cursor:pointer;
+}
+.hero {
+  padding:115px 8%;
+  min-height:590px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  background:radial-gradient(ellipse at 80% 20%,#123b55 0%,var(--bg) 60%);
+}
+.tag {
+  color:var(--cyan);
+  letter-spacing:4px;
+  font-size:12px;
+  margin-bottom:20px;
+}
+h1 {font-size:clamp(42px,7vw,76px);line-height:1.08;max-width:900px}
+h1 span {color:var(--cyan)}
+.hero p {
+  color:var(--muted);
+  max-width:700px;
+  font-size:18px;
+  margin:25px 0 30px;
+}
+.button {
+  display:inline-block;
+  background:var(--cyan);
+  color:var(--bg);
+  padding:13px 22px;
+  border-radius:5px;
+  font-weight:bold;
+  margin:5px 8px 5px 0;
+}
+.button.outline {
+  background:transparent;
+  border:1px solid var(--cyan);
+  color:var(--cyan);
+}
+section {padding:80px 8%}
+.section-title {font-size:34px;margin-bottom:14px}
+.intro {max-width:760px;color:var(--muted);margin-bottom:35px}
+.cards {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(235px,1fr));
+  gap:20px;
+}
+.card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:27px;
+  transition:.2s;
+}
+.card:hover {transform:translateY(-4px);border-color:var(--cyan)}
+.card h3 {color:var(--cyan);font-size:22px;margin-bottom:12px}
+.card p {color:var(--muted);font-size:15px}
+.card a {display:inline-block;margin-top:18px}
+.label {
+  display:inline-block;
+  font-size:11px;
+  letter-spacing:1px;
+  border:1px solid #426079;
+  border-radius:20px;
+  padding:4px 10px;
+  color:#b9c9dc;
+  margin-bottom:15px;
+}
+.dark-section {background:#0b1929}
+.feature {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:35px;
+  align-items:center;
+}
+.feature-box {
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:30px;
+  border-radius:10px;
+}
+.feature-box li {margin:12px 0 12px 20px;color:var(--muted)}
+.status {
+  border-left:3px solid var(--cyan);
+  padding:20px;
+  background:#0d1b2b;
+  color:var(--muted);
+  margin-top:30px;
+}
+.roadmap {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:15px;
+}
+.roadmap div {
+  border-top:2px solid var(--cyan);
+  padding:18px;
+  background:var(--panel);
+}
+.roadmap strong {display:block;margin-bottom:8px}
+.roadmap p {font-size:14px;color:var(--muted)}
+footer {
+  padding:35px 8%;
+  border-top:1px solid var(--border);
+  color:#8095ad;
+  font-size:13px;
+}
+.footer-links {margin-top:12px;display:flex;gap:20px;flex-wrap:wrap}
+@media(max-width:700px) {
+  header {position:relative}
+  nav {gap:12px}
+  .hero {padding-top:80px}
+  .feature {grid-template-columns:1fr}
+  section {padding:60px 7%}
+}
+</style>
 </head>
 
 <body>
 
 <header>
   <div class="logo">HT<span>3001</span></div>
+
   <nav>
-    <a href="#ecosystem">Ecosystem</a>
-    <a href="#about">About</a>
-    <a href="https://github.com/Ht3001/hai-01-cognitive-engine">GitHub</a>
+    <a href="#ecosystem" data-es="Ecosistema" data-en="Ecosystem">Ecosistema</a>
+    <a href="#hai01">HAI-01</a>
+    <a href="#projects" data-es="Proyectos" data-en="Projects">Proyectos</a>
+    <a href="#roadmap">Roadmap</a>
+    <a href="#contact" data-es="Contacto" data-en="Contact">Contacto</a>
+    <button class="lang" onclick="toggleLanguage()">EN</button>
   </nav>
 </header>
 
 <main>
-  <section class="hero">
-    <div class="tag">HUMAN-CENTERED TECHNOLOGY</div>
-    <h1>Technology that evolves with <span>human potential.</span></h1>
-    <p>
-      HT3001 is developing WakeUp, an ecosystem exploring the integration
-      of human intelligence, artificial intelligence, cognitive autonomy
-      and adaptive technology.
-    </p>
+
+<section class="hero">
+  <div class="tag" data-es="TECNOLOGÍA CENTRADA EN EL SER HUMANO"
+       data-en="HUMAN-CENTERED TECHNOLOGY">
+    TECNOLOGÍA CENTRADA EN EL SER HUMANO
+  </div>
+
+  <h1 data-es="Tecnología que evoluciona con el <span>potencial humano.</span>"
+       data-en="Technology that evolves with <span>human potential.</span>">
+    Tecnología que evoluciona con el <span>potencial humano.</span>
+  </h1>
+
+  <p data-es="HT3001 desarrolla WakeUp: un ecosistema que explora la integración humano-IA, la autonomía cognitiva y las tecnologías adaptativas."
+     data-en="HT3001 develops WakeUp: an ecosystem exploring human-AI integration, cognitive autonomy and adaptive technologies.">
+    HT3001 desarrolla WakeUp: un ecosistema que explora la integración humano-IA, la autonomía cognitiva y las tecnologías adaptativas.
+  </p>
+
+  <div>
+    <a class="button" href="#ecosystem"
+       data-es="Explorar ecosistema" data-en="Explore ecosystem">
+       Explorar ecosistema
+    </a>
+    <a class="button outline" href="#hai01">Explore HAI-01</a>
+  </div>
+</section>
+
+<section id="ecosystem">
+  <h2 class="section-title" data-es="El ecosistema WakeUp"
+      data-en="The WakeUp Ecosystem">El ecosistema WakeUp</h2>
+
+  <p class="intro"
+     data-es="Una estructura tecnológica en desarrollo que conecta investigación, inteligencia artificial, autonomía humana e innovación."
+     data-en="A developing technology structure connecting research, artificial intelligence, human autonomy and innovation.">
+    Una estructura tecnológica en desarrollo que conecta investigación,
+    inteligencia artificial, autonomía humana e innovación.
+  </p>
+
+  <div class="cards">
+    <article class="card">
+      <span class="label">PARENT IDENTITY</span>
+      <h3>HT3001</h3>
+      <p data-es="Identidad tecnológica matriz que impulsa el desarrollo y la organización del ecosistema."
+         data-en="Parent technology identity guiding the development and organization of the ecosystem.">
+        Identidad tecnológica matriz que impulsa el desarrollo y la organización del ecosistema.
+      </p>
+    </article>
+
+    <article class="card">
+      <span class="label">ECOSYSTEM</span>
+      <h3>WakeUp</h3>
+      <p data-es="Entorno de integración de proyectos, documentación, investigación y soluciones humano-IA."
+         data-en="An environment integrating projects, documentation, research and human-AI solutions.">
+        Entorno de integración de proyectos, documentación, investigación y soluciones humano-IA.
+      </p>
+      <a href="https://wakeup-1.gitbook.io/wakeup-docs/" target="_blank">Documentation →</a>
+    </article>
+
+    <article class="card">
+      <span class="label">FIRST PRODUCT</span>
+      <h3>HAI-01</h3>
+      <p data-es="Human Awakening Interface: una propuesta de espejo cognitivo y autonomía metacognitiva."
+         data-en="Human Awakening Interface: a cognitive mirror and metacognitive autonomy concept.">
+        Human Awakening Interface: una propuesta de espejo cognitivo y autonomía metacognitiva.
+      </p>
+      <a href="#hai01">Discover HAI-01 →</a>
+    </article>
+  </div>
+</section>
+
+<section id="hai01" class="dark-section">
+  <div class="feature">
     <div>
-      <a class="button" href="#ecosystem">Explore the ecosystem</a>
-      <a class="button secondary" href="https://github.com/Ht3001/hai-01-cognitive-engine">Explore HAI-01</a>
+      <div class="tag">HUMAN AWAKENING INTERFACE</div>
+      <h2 class="section-title">HAI-01</h2>
+      <p class="intro"
+         data-es="Un sistema conceptual de integración humano-IA diseñado para ayudar a observar, organizar y reflexionar sobre la propia experiencia cognitiva."
+         data-en="A human-AI integration concept designed to help users observe, organize and reflect on their own cognitive experience.">
+        Un sistema conceptual de integración humano-IA diseñado para ayudar a observar,
+        organizar y reflexionar sobre la propia experiencia cognitiva.
+      </p>
+      <a class="button" href="https://github.com/Ht3001/hai-01-cognitive-engine"
+         target="_blank">GitHub Repository →</a>
     </div>
-  </section>
 
-  <section id="ecosystem">
-    <h2 class="section-title">The WakeUp Ecosystem</h2>
-    <p class="intro">
-      A developing technology ecosystem organized around human-AI
-      interaction, cognitive exploration and practical innovation.
+    <div class="feature-box">
+      <h3 style="color:var(--cyan);margin-bottom:15px"
+          data-es="Arquitectura conceptual"
+          data-en="Conceptual Architecture">Arquitectura conceptual</h3>
+      <ul>
+        <li data-es="Espejo Cognitivo — observación y contexto."
+            data-en="Cognitive Mirror — observation and context.">Espejo Cognitivo — observación y contexto.</li>
+        <li data-es="Ciclo Metacognitivo — reflexión y decisiones."
+            data-en="Metacognitive Cycle — reflection and decisions.">Ciclo Metacognitivo — reflexión y decisiones.</li>
+        <li data-es="Adaptador de Interfaz — personalización y accesibilidad."
+            data-en="Interface Adapter — personalization and accessibility.">Adaptador de Interfaz — personalización y accesibilidad.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2 class="section-title" data-es="Líneas de desarrollo"
+      data-en="Development Tracks">Líneas de desarrollo</h2>
+
+  <p class="intro"
+     data-es="Los proyectos se desarrollan como líneas diferenciadas dentro de la visión tecnológica HT3001 / WakeUp."
+     data-en="Projects are developed as distinct tracks within the HT3001 / WakeUp technology vision.">
+    Los proyectos se desarrollan como líneas diferenciadas dentro de la visión tecnológica HT3001 / WakeUp.
+  </p>
+
+  <div class="cards">
+    <article class="card">
+      <span class="label">COGNITIVE TECHNOLOGY</span>
+      <h3>HAI-01</h3>
+      <p data-es="Interacción humano-IA, espejo cognitivo y metacognición."
+         data-en="Human-AI interaction, cognitive mirror and metacognition.">
+        Interacción humano-IA, espejo cognitivo y metacognición.
+      </p>
+      <a href="https://github.com/Ht3001/hai-01-cognitive-engine" target="_blank">Repository →</a>
+    </article>
+
+    <article class="card">
+      <span class="label">FINANCIAL TECHNOLOGY</span>
+      <h3>HAI-FINANCE 01</h3>
+      <p data-es="Línea de desarrollo orientada al análisis financiero, herramientas y gestión asistida."
+         data-en="A development track focused on financial analysis, tools and assisted management.">
+        Línea de desarrollo orientada al análisis financiero, herramientas y gestión asistida.
+      </p>
+    </article>
+
+    <article class="card">
+      <span class="label">EMERGING TECHNOLOGY</span>
+      <h3>HAI-X1</h3>
+      <p data-es="Línea de exploración de conceptos y tecnologías emergentes vinculadas al ecosistema."
+         data-en="An exploration track for emerging concepts and technologies connected to the ecosystem.">
+        Línea de exploración de conceptos y tecnologías emergentes vinculadas al ecosistema.
+      </p>
+    </article>
+  </div>
+</section>
+
+<section class="dark-section" id="roadmap">
+  <h2 class="section-title" data-es="Hoja de ruta" data-en="Roadmap">Hoja de ruta</h2>
+  <p class="intro"
+     data-es="Etapas propuestas para construir y validar el ecosistema."
+     data-en="Proposed stages for building and validating the ecosystem.">
+    Etapas propuestas para construir y validar el ecosistema.
+  </p>
+
+  <div class="roadmap">
+    <div>
+      <strong>01 — Identity</strong>
+      <p data-es="Presencia digital e identidad institucional."
+         data-en="Digital presence and institutional identity.">
+        Presencia digital e identidad institucional.
+      </p>
+    </div>
+    <div>
+      <strong>02 — Documentation</strong>
+      <p data-es="Organización de la documentación y arquitectura."
+         data-en="Documentation and architecture organization.">
+        Organización de la documentación y arquitectura.
+      </p>
+    </div>
+    <div>
+      <strong>03 — Prototype</strong>
+      <p data-es="Validación del prototipo HAI-01."
+         data-en="HAI-01 prototype validation.">
+        Validación del prototipo HAI-01.
+      </p>
+    </div>
+    <div>
+      <strong>04 — Integration</strong>
+      <p data-es="Integraciones, servicios y pruebas controladas."
+         data-en="Integrations, services and controlled testing.">
+        Integraciones, servicios y pruebas controladas.
+      </p>
+    </div>
+  </div>
+
+  <div class="status">
+    <strong data-es="Estado del ecosistema: en desarrollo."
+            data-en="Ecosystem status: under development.">
+      Estado del ecosistema: en desarrollo.
+    </strong>
+    <p data-es="Este portal presenta la visión y las líneas de trabajo. No implica que los servicios de IA, las integraciones MCP o los módulos financieros estén activos o disponibles para producción."
+       data-en="This portal presents the vision and development tracks. It does not imply that AI services, MCP integrations or financial modules are active or production-ready.">
+      Este portal presenta la visión y las líneas de trabajo. No implica que los servicios de IA,
+      las integraciones MCP o los módulos financieros estén activos o disponibles para producción.
     </p>
+  </div>
+</section>
 
-    <div class="cards">
-      <article class="card">
-        <h3>HT3001</h3>
-        <p>
-          The parent technology identity behind the development
-          of the WakeUp ecosy
+<section id="contact">
+  <h2 class="section-title" data-es="Construyendo el futuro"
+      data-en="Building the Future">Construyendo el futuro</h2>
+  <p class="intro"
+     data-es="Explora nuestros proyectos, consulta la documentación y sigue la evolución del ecosistema."
+     data-en="Explore our projects, read the documentation and follow the ecosystem's development.">
+    Explora nuestros proyectos, consulta la documentación y sigue la evolución del ecosistema.
+  </p>
+
+  <a class="button" href="https://github.com/Ht3001" target="_blank">HT3001 on GitHub</a>
+  <a class="button outline" href="https://wakeup-1.gitbook.io/wakeup-docs/" target="_blank">WakeUp Docs</a>
+</section>
+
+</main>
+
+<footer>
+  <strong>HT3001 · WakeUp Ecosystem</strong>
+  <div class="footer-links">
+    <a href="https://github.com/Ht3001" target="_blank">GitHub</a>
+    <a href="https://wakeup-1.gitbook.io/wakeup-docs/" target="_blank">Documentation</a>
+  </div>
+  <p style="margin-top:20px">© 2026 HT3001. All rights reserved.</p>
+</footer>
+
+<script>
+let currentLanguage = "es";
+
+function toggleLanguage() {
+  currentLanguage = currentLanguage === "es" ? "en" : "es";
+
+  document.documentElement.lang = currentLanguage;
+
+  document.querySelectorAll("[data-es]").forEach(element => {
+    element.innerHTML = element.dataset[currentLanguage];
+  });
+
+  document.querySelector(".lang").textContent =
+    currentLanguage === "es" ? "EN" : "ES";
+}
+</script>
+
+</body>
+</html>
