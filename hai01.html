@@ -241,7 +241,17 @@ placeholder="Escribe una acción que tú decides realizar..."></textarea>
 
 <div class="actions">
 <button class="primary" onclick="saveEntry()">Guardar reflexión</button>
+
+<button class="primary" onclick="analyzeWithAI()">
+Analizar con HAI-01
+</button>
+
 <button class="secondary" onclick="clearForm()">Limpiar formulario</button>
+</div>
+
+<div class="card" id="ai-result" style="display:none">
+<h2>Análisis de HAI-01</h2>
+<div id="ai-content"></div>
 </div>
 
 <p class="status" id="status" aria-live="polite"></p>
@@ -424,7 +434,83 @@ function toggleDisplay() {
 }
 
 renderHistory();
-</script>
+</script>const HAI_API = "https://TU-SERVICIO.onrender.com";
+
+async function analyzeWithAI() {
+  const status = document.getElementById("status");
+  const result = document.getElementById("ai-result");
+  const content = document.getElementById("ai-content");
+
+  const data = {};
+
+  fields.forEach(id => {
+    data[id] = document.getElementById(id).value.trim();
+  });
+
+  if (!data.experience) {
+    status.textContent = "Primero describe una experiencia.";
+    return;
+  }
+
+  status.textContent = "HAI-01 está analizando tu experiencia...";
+  result.style.display = "none";
+
+  try {
+    const response = await fetch(HAI_API + "/api/analyze", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(data)
+    });
+
+    if (!response.ok) {
+      throw new Error("Error de conexión: " + response.status);
+    }
+
+    const analysis = await response.json();
+
+    const sections = {
+      "Observaciones": analysis.observations,
+      "Percepciones": analysis.perceptions,
+      "Interpretaciones": analysis.interpretations,
+      "Intuiciones": analysis.intuitions,
+      "Revisión de hipótesis": analysis.hypothesis_review,
+      "Evidencias a favor": analysis.supporting_evidence,
+      "Evidencias en contra": analysis.contradicting_evidence,
+      "Información faltante": analysis.missing_information,
+      "Explicaciones alternativas": analysis.alternative_explanations,
+      "Preguntas metacognitivas": analysis.reflective_questions,
+      "Próximo paso sugerido": analysis.suggested_next_step,
+      "Incertidumbre": analysis.uncertainty_note
+    };
+
+    content.replaceChildren();
+
+    for (const [title, value] of Object.entries(sections)) {
+      const heading = document.createElement("h3");
+      heading.textContent = title;
+      heading.style.color = "var(--cyan)";
+
+      const paragraph = document.createElement("p");
+
+      paragraph.textContent = Array.isArray(value)
+        ? (value.length ? value.join("\n• ") : "Sin información suficiente.")
+        : value;
+
+      paragraph.style.whiteSpace = "pre-wrap";
+      paragraph.style.marginBottom = "18px";
+
+      content.append(heading, paragraph);
+    }
+
+    result.style.display = "block";
+    status.textContent = "Análisis completado.";
+
+  } catch (error) {
+    status.textContent =
+      "No se pudo conectar con el motor HAI-01. Comprueba el servidor.";
+    console.error(error);
+  }
+}
 
 </body>
 </html>
